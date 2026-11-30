@@ -1,0 +1,393 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id                   String              @id @default(cuid())
+  email                String              @unique
+  phone                String?
+  passwordHash         String?
+  name                 String
+  role                 Role                @default(STUDENT)
+  isVerified           Boolean             @default(false)
+  avatarUrl            String?
+  academyTier          AcademyTier         @default(FREE)
+  academyTierExpiresAt DateTime?
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+  orders               Order[]
+  subscriptions        Subscription[]
+  downloads            UserDownload[]
+  resources            Resource[]          @relation("CreatedBy")
+  quizzes              Quiz[]              @relation("CreatedByQuiz")
+  attempts             QuizAttempt[]
+  lessonPlans          LessonPlan[]
+  parentLinks          ParentStudentLink[] @relation("ParentLinks")
+  studentLinks         ParentStudentLink[] @relation("StudentLinks")
+  resourcePacks        ResourcePack[]
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  TEACHER
+  STUDENT
+  PARENT
+}
+
+enum AcademyTier {
+  FREE
+  BASIC
+  TEACHER
+  PREMIUM
+}
+
+enum PackType {
+  REVISION_PACK
+  TEACHER_PACK
+}
+
+enum PackComponentType {
+  GRAMMAR
+  COMPREHENSION
+  WRITING
+  ORAL_SKILLS
+  LITERATURE
+  ANSWER_KEY
+  MARKING_GUIDE
+  SCHEME_OF_WORK
+  LESSON_PLAN
+  ASSESSMENT
+  ACTIVITY
+  REMEDIAL
+  ENRICHMENT
+}
+
+model EducationLevel {
+  id     String  @id @default(cuid())
+  name   String  @unique
+  slug   String  @unique
+  grades Grade[]
+}
+
+model Grade {
+  id               String         @id @default(cuid())
+  name             String
+  slug             String         @unique
+  educationLevelId String
+  educationLevel   EducationLevel @relation(fields: [educationLevelId], references: [id])
+  gradeSubjects    GradeSubject[]
+}
+
+model Subject {
+  id            String         @id @default(cuid())
+  name          String         @unique
+  slug          String         @unique
+  iconUrl       String?
+  colorCode     String?
+  gradeSubjects GradeSubject[]
+  plans         PricingPlan[]
+}
+
+model GradeSubject {
+  id            String             @id @default(cuid())
+  gradeId       String
+  subjectId     String
+  grade         Grade              @relation(fields: [gradeId], references: [id])
+  subject       Subject            @relation(fields: [subjectId], references: [id])
+  resources     Resource[]
+  quizzes       Quiz[]
+  strands       CurriculumStrand[]
+  resourcePacks ResourcePack[]
+
+  @@unique([gradeId, subjectId])
+}
+
+model Resource {
+  id             String               @id @default(cuid())
+  title          String
+  description    String?
+  resourceType   ResourceType
+  gradeSubjectId String
+  gradeSubject   GradeSubject         @relation(fields: [gradeSubjectId], references: [id])
+  fileUrl        String?
+  fileName       String?
+  thumbnailUrl   String?
+  priceKes       Float                @default(0)
+  isFree         Boolean              @default(false)
+  isActive       Boolean              @default(true)
+  year           Int?
+  term           Int?
+  strandId       String?
+  strand         CurriculumStrand?    @relation(fields: [strandId], references: [id])
+  subStrandId    String?
+  subStrand      CurriculumSubStrand? @relation(fields: [subStrandId], references: [id])
+  createdById    String?
+  createdBy      User?                @relation("CreatedBy", fields: [createdById], references: [id])
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+  orders         Order[]
+  downloads      UserDownload[]
+  packItems      ResourcePackItem[]
+}
+
+enum ResourceType {
+  NOTES
+  EXAM
+  CAT
+  PAST_PAPER
+  REVISION
+  Q_BANK
+  ACTIVITY_SHEET
+  MARKING_SCHEME
+}
+
+model Quiz {
+  id             String        @id @default(cuid())
+  title          String
+  description    String?
+  gradeSubjectId String
+  gradeSubject   GradeSubject  @relation(fields: [gradeSubjectId], references: [id])
+  createdById    String
+  createdBy      User          @relation("CreatedByQuiz", fields: [createdById], references: [id])
+  isActive       Boolean       @default(true)
+  durationMins   Int           @default(30)
+  strandId       String?
+  strand         CurriculumStrand? @relation(fields: [strandId], references: [id])
+  questions      Question[]
+  attempts       QuizAttempt[]
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+model Question {
+  id            String   @id @default(cuid())
+  quizId        String
+  quiz          Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  text          String
+  optionA       String
+  optionB       String
+  optionC       String
+  optionD       String
+  correctOption String   // "A", "B", "C", or "D"
+  explanation   String?
+  order         Int      @default(0)
+}
+
+model QuizAttempt {
+  id          String   @id @default(cuid())
+  quizId      String
+  quiz        Quiz     @relation(fields: [quizId], references: [id])
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  score       Int
+  totalQ      Int
+  answers     Json     // { questionId: selectedOption }
+  completedAt DateTime @default(now())
+}
+
+model PricingPlan {
+  id            String         @id @default(cuid())
+  name          String
+  planType      PlanType
+  priceKes      Float
+  priceUsd      Float?
+  durationDays  Int?
+  subjectId     String?
+  subject       Subject?       @relation(fields: [subjectId], references: [id])
+  academyTier   AcademyTier?
+  isActive      Boolean        @default(true)
+  orders        Order[]
+  subscriptions Subscription[]
+}
+
+enum PlanType {
+  ONE_TIME
+  MONTHLY_SUB
+  PER_SUBJECT_SUB
+  SCHOOL_PLAN
+}
+
+model Order {
+  id                String        @id @default(cuid())
+  userId            String
+  user              User          @relation(fields: [userId], references: [id])
+  resourceId        String?
+  resource          Resource?     @relation(fields: [resourceId], references: [id])
+  planId            String?
+  plan              PricingPlan?  @relation(fields: [planId], references: [id])
+  amount            Float
+  currency          String        @default("KES")
+  paymentMethod     PaymentMethod
+  paymentStatus     PaymentStatus @default(PENDING)
+  mpesaReceipt      String?
+  checkoutRequestId String?
+  paypalOrderId     String?
+  createdAt         DateTime      @default(now())
+}
+
+enum PaymentMethod {
+  MPESA
+  PAYPAL
+  CARD
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+model Subscription {
+  id        String      @id @default(cuid())
+  userId    String
+  user      User        @relation(fields: [userId], references: [id])
+  planId    String
+  plan      PricingPlan @relation(fields: [planId], references: [id])
+  status    SubStatus   @default(ACTIVE)
+  startsAt  DateTime    @default(now())
+  expiresAt DateTime
+}
+
+enum SubStatus {
+  ACTIVE
+  EXPIRED
+  CANCELLED
+}
+
+model UserDownload {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id])
+  resourceId   String
+  resource     Resource @relation(fields: [resourceId], references: [id])
+  orderId      String?
+  downloadedAt DateTime @default(now())
+}
+
+// ─── Curriculum Map ──────────────────────────────────────────
+
+model CurriculumStrand {
+  id             String               @id @default(cuid())
+  name           String
+  gradeSubjectId String
+  gradeSubject   GradeSubject         @relation(fields: [gradeSubjectId], references: [id])
+  isActive       Boolean              @default(true)
+  subStrands     CurriculumSubStrand[]
+  resources      Resource[]
+  quizzes        Quiz[]
+  createdAt      DateTime             @default(now())
+
+  @@unique([gradeSubjectId, name])
+}
+
+model CurriculumSubStrand {
+  id              String           @id @default(cuid())
+  name            String
+  strandId        String
+  strand          CurriculumStrand @relation(fields: [strandId], references: [id])
+  learningOutcome String?
+  isActive        Boolean          @default(true)
+  resources       Resource[]
+  createdAt       DateTime         @default(now())
+
+  @@unique([strandId, name])
+}
+
+// ─── Resource Packs ──────────────────────────────────────────
+
+model ResourcePack {
+  id             String             @id @default(cuid())
+  title          String
+  packType       PackType
+  gradeSubjectId String
+  gradeSubject   GradeSubject       @relation(fields: [gradeSubjectId], references: [id])
+  term           Int
+  minTier        AcademyTier        @default(BASIC)
+  isActive       Boolean            @default(true)
+  createdById    String?
+  createdBy      User?              @relation(fields: [createdById], references: [id])
+  items          ResourcePackItem[]
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+}
+
+model ResourcePackItem {
+  id            String            @id @default(cuid())
+  packId        String
+  pack          ResourcePack      @relation(fields: [packId], references: [id], onDelete: Cascade)
+  resourceId    String
+  resource      Resource          @relation(fields: [resourceId], references: [id])
+  componentType PackComponentType
+
+  @@unique([packId, resourceId])
+}
+
+// ─── Lesson Plans ────────────────────────────────────────────
+
+model LessonPlan {
+  id             String   @id @default(cuid())
+  teacherId      String
+  teacher        User     @relation(fields: [teacherId], references: [id])
+  grade          String
+  subject        String
+  topic          String
+  durationMins   Int
+  content        Json
+  lastModifiedAt DateTime @default(now()) @updatedAt
+  createdAt      DateTime @default(now())
+}
+
+// ─── Parent-Student Link ─────────────────────────────────────
+
+model ParentStudentLink {
+  id        String   @id @default(cuid())
+  parentId  String
+  parent    User     @relation("ParentLinks", fields: [parentId], references: [id])
+  studentId String
+  student   User     @relation("StudentLinks", fields: [studentId], references: [id])
+  linkedAt  DateTime @default(now())
+
+  @@unique([parentId, studentId])
+}
+
+// ─── Stage 3 Placeholder Models (schema only, no UI) ─────────
+
+model MyCourse {
+  id         String   @id @default(cuid())
+  userId     String
+  courseId   String
+  enrolledAt DateTime @default(now())
+}
+
+model MyTest {
+  id          String    @id @default(cuid())
+  userId      String
+  testId      String
+  scheduledAt DateTime?
+  createdAt   DateTime  @default(now())
+}
+
+model MyResult {
+  id          String   @id @default(cuid())
+  userId      String
+  testId      String
+  score       Int
+  totalMarks  Int
+  completedAt DateTime @default(now())
+}
+
+model MyProgress {
+  id        String   @id @default(cuid())
+  userId    String
+  subjectId String
+  metric    Json
+  updatedAt DateTime @updatedAt
+}

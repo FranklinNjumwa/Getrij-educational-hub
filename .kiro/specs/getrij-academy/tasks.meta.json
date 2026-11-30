@@ -1,0 +1,367 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Extend `api/prisma/schema.prisma` with Academy enums and new models": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163228051
+      },
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163243152
+      },
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788166709516
+      }
+    ],
+    "1.2 Run database migration and extend seed script": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163228883
+      },
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788166715623
+      },
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788167209420
+      }
+    ],
+    "2.1 Create `api/middleware/tier.js` — `requireTier(minTier)` middleware": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163229035
+      },
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788166716085
+      },
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788167209828
+      }
+    ],
+    "2.3 Create `api/services/progress.js` — progress calculation utility": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163229161
+      },
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788166716746
+      },
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788167210277
+      }
+    ],
+    "3.1 Create `api/routes/academy.js` — subscription upgrade and tier routes": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163229306
+      },
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788167225881
+      }
+    ],
+    "3.3 Create `api/routes/curriculum.js` — curriculum CRUD routes": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163229388
+      },
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788167226434
+      }
+    ],
+    "3.5 Create `api/routes/packs.js` — resource pack CRUD routes": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163229487
+      },
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788167227057
+      }
+    ],
+    "3.6 Create `api/routes/teacher.js` — teacher workspace routes": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163229587
+      },
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788167227876
+      }
+    ],
+    "3.7 Create `api/routes/lessonPlans.js` — lesson plan CRUD routes": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163229675
+      },
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788167228504
+      }
+    ],
+    "3.9 Create `api/routes/parent.js` — parent hub routes": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163229827
+      },
+      {
+        "executionId": "a1de7feb-92cb-464c-848c-202ce8c5d132",
+        "chatSessionId": "sess_572ca07b-4c6d-4885-a853-962ab6d93430",
+        "timestamp": 1794385490310
+      }
+    ],
+    "3.11 Create `api/routes/progress.js` — student progress routes": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163229908
+      },
+      {
+        "executionId": "a1de7feb-92cb-464c-848c-202ce8c5d132",
+        "chatSessionId": "sess_572ca07b-4c6d-4885-a853-962ab6d93430",
+        "timestamp": 1794385496799
+      }
+    ],
+    "4.1 Add seven new route mounts to `api/index.js`": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163230081
+      },
+      {
+        "executionId": "a1de7feb-92cb-464c-848c-202ce8c5d132",
+        "chatSessionId": "sess_572ca07b-4c6d-4885-a853-962ab6d93430",
+        "timestamp": 1794385500510
+      }
+    ],
+    "5.1 Extend `web/src/lib/api.ts` with Academy types and API namespaces": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163230173
+      },
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788166719511
+      },
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788167211017
+      }
+    ],
+    "6.1 Create `web/src/components/TierBadge.tsx`": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163230262
+      },
+      {
+        "executionId": "a1de7feb-92cb-464c-848c-202ce8c5d132",
+        "chatSessionId": "sess_572ca07b-4c6d-4885-a853-962ab6d93430",
+        "timestamp": 1794385504460
+      }
+    ],
+    "6.2 Create `web/src/components/UpgradePrompt.tsx`": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163230346
+      },
+      {
+        "executionId": "a1de7feb-92cb-464c-848c-202ce8c5d132",
+        "chatSessionId": "sess_572ca07b-4c6d-4885-a853-962ab6d93430",
+        "timestamp": 1794385511969
+      }
+    ],
+    "6.3 Create `web/src/components/CurriculumLabel.tsx`": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163230427
+      }
+    ],
+    "6.4 Create `web/src/components/ProgressChart.tsx`": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163230518
+      }
+    ],
+    "6.5 Create `web/src/components/PackCard.tsx`": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163230608
+      }
+    ],
+    "6.6 Create `web/src/components/LessonPlanEditor.tsx`": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163230692
+      }
+    ],
+    "7.1 Create `web/src/app/student-hub/page.tsx`": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163230822
+      }
+    ],
+    "7.2 Create `web/src/app/teacher-hub/page.tsx`": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163230925
+      }
+    ],
+    "7.3 Create `web/src/app/parent-hub/page.tsx`": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163231006
+      }
+    ],
+    "7.4 Create `web/src/app/courses/page.tsx`": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163231092
+      }
+    ],
+    "7.5 Create `web/src/app/lesson-planner/page.tsx`": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163231184
+      }
+    ],
+    "7.6 Create `web/src/app/english-mastery/page.tsx`": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163231269
+      }
+    ],
+    "8.1 Create `web/src/app/api/lesson-plan/route.ts`": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163231359
+      }
+    ],
+    "9.1 Update `web/src/app/dashboard/page.tsx` — role-based hub redirects": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163231446
+      }
+    ],
+    "9.2 Update `web/src/app/pricing/page.tsx` — four Academy tiers with M-Pesa upgrade flow": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163231525
+      }
+    ],
+    "9.3 Update `web/src/app/page.tsx` — navigation and role-based welcome section": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163231605
+      }
+    ],
+    "9.4 Update `web/src/app/admin/page.tsx` — curriculum map tab, packs tab, subscription revenue": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163231757
+      }
+    ],
+    "10.1 Install fast-check and create test bootstrap for `api/tests/properties/academy.properties.test.js`": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163231840
+      },
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163243914
+      },
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788166710340
+      }
+    ],
+    "11. Checkpoint — Backend Integration Verification": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163231919
+      }
+    ],
+    "12. Checkpoint — Frontend Integration Verification": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788163232002
+      }
+    ],
+    "10. Property-Based Test File Bootstrap": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788166710503
+      }
+    ],
+    "1. Schema & Migration": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788167210772
+      }
+    ],
+    "5. Frontend API Types & Library Extensions": [
+      {
+        "executionId": "37481342-20fd-437d-bd6f-0e16a67eacdf",
+        "chatSessionId": "ef464ca2-8966-4fba-87c7-d8c896b67790",
+        "timestamp": 1788167211265
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+.env
+.env.*
+!.env.example
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.pem
+*.key
+*.log
+*.sqlite3
+*.db
+.DS_Store
+*.zip
+*.docx
+Here's what I understand about Getr.txt
+.next/
+dist/
+build/
+coverage/
+.vercel/
+!.env.*.example
